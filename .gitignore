@@ -1,0 +1,22 @@
+# Android build files
+andoroid_app/.gradle/
+andoroid_app/build/
+andoroid_app/local.properties
+andoroid_app/.idea/
+andoroid_app/*.iml
+
+# Python files
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+.ipynb_checkpoints/
+
+# IDE files
+.idea/
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db

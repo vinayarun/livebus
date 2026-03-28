@@ -1,0 +1,46 @@
+Project Summary:
+
+Objective: Create a mobile app that allows users to save bus stops in Luxembourg and view real-time bus information for those stops.
+
+Functionality:
+- Add stops by searching or selecting from a list.
+- Display a list of saved stops.
+- Show real-time departure information for a selected stop.
+
+Discussions:
+- **Update:** We have successfully obtained an official API key from the transport authority (Mobiliteit.lu).
+- This makes our previous web scraping approach obsolete.
+- The new plan is to use the official OpenAPI for all data fetching.
+- The API provides two key endpoints:
+  1. `location.nearbystops`: To get a list of all stops and their unique IDs.
+  2. `departureBoard`: To get real-time departure data for a given stop ID.
+
+Current Status:
+- **Completed:** A new Python script (`api_client.py`) that demonstrates how to fetch all stops and get real-time departures using our official API key.
+- **Validated:** The `api_client.py` script is now fully functional and debugged. It can successfully:
+  - Fetch all ~2800 stops from the `location.nearbystops` endpoint and save them to `all_stops.json`.
+  - Search the local `all_stops.json` file for stops by name to find their IDs.
+  - Fetch real-time departures for any given stop ID and display them in a clean, readable format.
+- The previous scraping scripts (`python_scraping.py`, `live_bus_times.py`) are now deprecated.
+- The `main.py` file contains foundational logic for managing saved stops and placeholder functions for API integration.
+- Data models for `BusStop` and `Departure` are defined.
+
+Key Learnings & Challenges:
+- **API Parameter Specificity:** The `location.nearbystops` endpoint required using the *exact* parameter values from the documentation's example to successfully fetch the complete list of stops. Deviating from these values resulted in a `400 Bad Request` error, highlighting the importance of adhering strictly to API examples.
+- **JSON Key Case-Sensitivity:** A persistent bug in the stop search functionality was traced back to a case-mismatch in a JSON key (`stopLocation` vs. the correct `StopLocation`). This was a critical reminder that JSON keys are case-sensitive and that raw API responses must be inspected carefully.
+
+Planned Approach:
+- **New Strategy: MVP with Official API**
+  - **Strategy:** The **Android app** will directly call the official Mobiliteit.lu API. The logic from `api_client.py` will be translated into **Kotlin** using an HTTP client library like **OkHttp** or **Retrofit**.
+  - **Pros:** This approach is fast, reliable, and has zero hosting costs. Since we are using an official API, the risk of breaking changes is minimal compared to web scraping, making this a robust long-term solution.
+  - **Cons:** The API key will be stored in the client application. For an MVP, this is an acceptable risk. If the app becomes very popular, we can later proxy requests through our own backend to protect the key.
+  - **IMPORTANT:** This client-side key approach is **only for development and testing**. For a public release, the key must be moved to a backend server (proxy) to prevent abuse, rate-limiting issues, and key revocation.
+
+This new strategy simplifies development significantly and provides a solid foundation for the app. The previous two-phase approach is no longer necessary.
+
+Next Steps:
+- Begin setting up an Android Studio project.
+- Translate the Python API client logic from `api_client.py` into Kotlin using an HTTP library (e.g., OkHttp, Retrofit).
+- Implement a mechanism in the app to bundle the `all_stops.json` data, allowing users to search for and save stops.
+- Implement the basic UI for the Android app to display the API data.
+- Develop a home screen widget for Android to display live departure information.
